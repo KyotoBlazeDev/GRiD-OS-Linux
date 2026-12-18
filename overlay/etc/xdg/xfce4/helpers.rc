@@ -4,7 +4,7 @@
 # Copyright (c) 2005-2006 Benedikt Meurer <benny@xfce.org>
 #
 
-WebBrowser=debian-sensible-browser
+WebBrowser=grid-firefox
 MailReader=thunderbird
 TerminalEmulator=grid-development-executive
 FileManager=thunar

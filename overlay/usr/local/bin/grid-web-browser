@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+if [ "$(/usr/bin/id -u)" -ne 0 ]; then
+    exec /usr/bin/firefox-esr "$@"
+fi
+
+# Calamares runs via pkexec. Only forward the built-in project links.
+[ "$#" -eq 1 ] || exit 1
+case "$1" in
+    https://github.com/KyotoBlazeDev/GRiD-OS-Linux/issues|\
+    https://github.com/KyotoBlazeDev/GRiD-OS-Linux/releases|\
+    https://github.com/KyotoBlazeDev/GRiD-OS-Linux/tree/main) ;;
+    *) exit 1 ;;
+esac
+uid=${PKEXEC_UID:-}
+case "$uid" in ''|0|*[!0-9]*) exit 1 ;; esac
+user=$(/usr/bin/id -nu "$uid")
+[ "$(/usr/bin/id -u "$user")" != 0 ] || exit 1
+runtime=/run/user/$uid
+[ -S "$runtime/bus" ] || exit 1
+exec /usr/sbin/runuser -u "$user" -- /usr/bin/env \
+    XDG_RUNTIME_DIR="$runtime" DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime/bus" \
+    /usr/bin/firefox-esr "$1"
