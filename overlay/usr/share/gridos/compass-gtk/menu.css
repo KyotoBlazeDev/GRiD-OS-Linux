@@ -1,0 +1,33 @@
+* { font-size: 20px; }
+#frame { border: 2px solid @amber; }
+#rule { background: @amber; }
+#chosen, #file {
+  background: transparent;
+  color: @amber;
+  padding: 0 6px 0 8px;
+  margin: 0;
+  min-height: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transition: none;
+}
+#chosen { background: transparent; color: @ink; }
+#file:hover, #chosen:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#file:active { background: @amber; color: @ink; }
+#chosen:active { background: @ink; color: @amber; }
+#gallery { padding: 30px; }
+#accept {
+  background: @amber;
+  color: @ink;
+  min-height: 0;
+  border: none;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+}
+#accept label { color: @ink; font-size: 17px; }
+#accept:hover { opacity: 0.9; }
+#strip { background: @amber; }

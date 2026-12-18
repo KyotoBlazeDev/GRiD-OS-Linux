@@ -1,0 +1,432 @@
+@import url("palette.css");
+@import url("instruments.css");
+
+window, dialog, .background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+label { color: inherit; }
+
+/* Match Xfwm's two-pixel bezel and one-pixel outline. Keep the
+ * resize margin independent of the visible frame on composited desktops. */
+window.csd:not(.popup):not(.tooltip) > decoration {
+  border-radius: 0;
+  margin: 10px;
+  box-shadow: 0 0 0 2px @grid_bezel, 0 0 0 3px @grid_amber,
+              0 3px 6px 3px rgba(0, 0, 0, 0.35);
+}
+
+window.csd:not(.popup):not(.tooltip):backdrop > decoration {
+  box-shadow: 0 0 0 2px @grid_bezel, 0 0 0 3px @grid_edge,
+              0 3px 6px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Non-composited windows need a real border. */
+window.solid-csd:not(.popup):not(.tooltip) > decoration {
+  border-radius: 0;
+  border: 1px solid @grid_amber;
+  padding: 2px;
+  background-color: @grid_bezel;
+}
+
+window.solid-csd:not(.popup):not(.tooltip):backdrop > decoration {
+  border-color: @grid_edge;
+}
+
+window.background.tiled:not(.popup):not(.tooltip) > decoration,
+window.background.maximized:not(.popup):not(.tooltip) > decoration,
+window.background.fullscreen:not(.popup):not(.tooltip) > decoration {
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+button, entry, combobox box.linked, spinbutton, headerbar, .titlebar,
+toolbar, menubar, menu, popover, notebook, tab, frame > border,
+treeview, separator, scrollbar, scrollbar trough, scrollbar slider,
+scale trough, scale highlight, progressbar trough, progressbar progress,
+levelbar trough, levelbar block, switch, switch slider, check, radio,
+tooltip {
+  border-radius: 0;
+}
+
+button, entry, spinbutton, switch, check, radio {
+  background-image: none;
+  border: 1px solid @grid_control_edge;
+  box-shadow: none;
+  text-shadow: none;
+  color: @theme_fg_color;
+}
+
+button {
+  background-color: @grid_control;
+  min-height: 20px;
+  padding: 4px 8px;
+}
+
+button.flat, toolbar button {
+  background-color: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+button:hover, button.flat:hover, toolbar button:hover {
+  background-color: @grid_hover;
+  border-color: @grid_hover_edge;
+}
+
+button:active, button:checked, button.flat:active, button.flat:checked,
+toolbar button:active, toolbar button:checked {
+  background-color: @theme_selected_bg_color;
+  border-color: @grid_amber;
+  color: @theme_selected_fg_color;
+}
+
+entry, spinbutton, switch {
+  background-color: @theme_base_color;
+  min-height: 22px;
+}
+
+entry, spinbutton {
+  box-shadow: inset 0 1px #000000;
+  padding: 3px 6px;
+}
+
+button:checked, button:active { box-shadow: inset 0 0 0 1px @grid_readout_bg; }
+/* Match the 30px button height without padding nested controls twice. */
+spinbutton { padding: 0; }
+spinbutton > entry { border: 0; padding: 3px 6px; }
+spinbutton > button { padding: 3px 6px; min-width: 16px; }
+combobox button.combo { min-height: 22px; padding: 3px 4px; }
+button.default:not(:disabled), button.suggested-action:not(:disabled) {
+  border-color: @grid_amber;
+}
+button.destructive-action:not(:disabled):not(:hover):not(:active):not(:checked) { color: @grid_error; }
+
+combobox button arrow {
+  min-width: 16px;
+  min-height: 16px;
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+combobox button arrow:dir(ltr) { margin-left: 4px; }
+combobox button arrow:dir(rtl) { margin-right: 4px; }
+combobox button arrow:not(:disabled) { color: @grid_amber; }
+
+entry:hover, spinbutton:hover, switch:hover,
+checkbutton:hover check, radiobutton:hover radio {
+  border-color: @grid_hover_edge;
+}
+
+button:focus, entry:focus, spinbutton:focus, switch:focus, scale:focus,
+checkbutton:focus, radiobutton:focus, tab:focus, row:focus, .view:focus {
+  outline: 2px solid @grid_amber;
+  outline-offset: -3px;
+}
+
+button:focus, button.flat:focus, toolbar button:focus {
+  box-shadow: inset 0 0 0 2px @grid_amber;
+}
+button:checked:focus, button.flat:checked:focus, toolbar button:checked:focus {
+  box-shadow: inset 0 0 0 2px @theme_selected_fg_color;
+}
+
+entry:focus, spinbutton:focus { border-color: @grid_amber; }
+
+button:checked:focus, tab:checked:focus, row:selected:focus, .view:selected:focus {
+  outline-color: @theme_selected_fg_color;
+}
+
+headerbar, .titlebar, toolbar, menubar {
+  background-image: none;
+  background-color: @grid_bezel;
+  border-bottom: 1px solid @grid_edge;
+  color: @theme_fg_color;
+}
+
+headerbar, toolbar { padding: 4px; }
+headerbar:backdrop, .titlebar:backdrop { color: @grid_muted; }
+
+menu, popover, tooltip {
+  background-color: @grid_bezel;
+  border: 1px solid @grid_edge;
+  color: @theme_fg_color;
+  padding: 4px;
+}
+
+menubar > menuitem { padding: 5px 9px; }
+menu menuitem, popover modelbutton {
+  min-height: 20px;
+  padding: 4px 10px;
+}
+menu separator, popover separator { margin: 4px 6px; }
+menuitem accelerator { margin-left: 18px; color: @grid_muted; }
+menuitem:hover accelerator { color: inherit; }
+menuitem arrow { min-width: 12px; min-height: 12px; }
+menuitem arrow:dir(ltr) { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
+menuitem arrow:dir(rtl) { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
+
+/* Thunar uses these classes for its file panes and path buttons. */
+.sidebar:not(.view), .sidebar.view:not(:selected):not(:hover):not(:disabled),
+.sidebar .view:not(:selected):not(:hover):not(:disabled) {
+  background-color: @grid_bezel;
+}
+.standard-view, .sidebar, .preview-pane {
+  border-top: 1px solid @grid_edge;
+}
+.standard-view:drop(active) { border: 2px solid @grid_amber; }
+.location-button { padding: 4px 6px; }
+treeview.view {
+  -GtkTreeView-vertical-separator: 6;
+  -GtkTreeView-horizontal-separator: 6;
+}
+treeview.view header button {
+  padding: 3px 7px;
+  min-height: 20px;
+}
+treeview.view header button:not(:hover):not(:active):not(:disabled) {
+  background-color: @grid_bezel;
+  border-color: @grid_edge;
+  box-shadow: none;
+}
+paned > separator { min-width: 4px; min-height: 4px; }
+paned > separator:hover { background-color: @grid_amber; }
+statusbar { padding: 3px 6px; background-color: @grid_bezel; }
+
+.view, treeview.view, textview text, list, iconview {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+
+selection, .view:selected, .view:selected:focus, treeview.view:selected,
+row:selected, popover modelbutton:hover:not(:disabled), menuitem:hover:not(:disabled) {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+entry selection, textview text selection {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+notebook > header {
+  background-color: @grid_bezel;
+  padding: 3px;
+}
+notebook > stack, frame > border { border: 1px solid @grid_edge; }
+notebook > stack {
+  background-color: @theme_bg_color;
+  box-shadow: inset 0 0 0 1px @theme_base_color;
+}
+
+notebook tab {
+  background-color: @grid_control;
+  border: 1px solid @grid_edge;
+  padding: 4px 8px;
+}
+notebook tab:checked {
+  background-color: @theme_selected_bg_color;
+  border-color: @grid_amber;
+  box-shadow: inset 0 0 0 1px @grid_readout_bg;
+  color: @theme_selected_fg_color;
+}
+
+separator { background-color: @grid_edge; min-width: 1px; min-height: 1px; }
+
+scrollbar {
+  -GtkScrollbar-has-backward-stepper: false;
+  -GtkScrollbar-has-forward-stepper: false;
+  -GtkScrollbar-has-secondary-backward-stepper: false;
+  -GtkScrollbar-has-secondary-forward-stepper: false;
+  background-color: @grid_bezel;
+}
+scrollbar trough { background-color: @theme_base_color; }
+scrollbar slider {
+  background-color: @grid_control_edge;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  min-width: 10px;
+  min-height: 10px;
+  margin: 2px;
+}
+scrollbar.vertical slider { min-height: 30px; }
+scrollbar.horizontal slider { min-width: 30px; }
+scrollbar slider:hover { background-color: @grid_hover_edge; }
+scrollbar slider:active { background-color: @grid_amber; }
+
+scale trough, progressbar trough, levelbar trough {
+  background-color: @theme_base_color;
+  border: 1px solid @grid_edge;
+  min-height: 4px;
+  min-width: 4px;
+}
+
+progressbar progress, levelbar block.filled {
+  background-color: @grid_amber;
+  min-height: 4px;
+  min-width: 4px;
+}
+
+button:checked progressbar progress, button:checked levelbar block.filled {
+  background-color: @theme_selected_fg_color;
+}
+button:checked progressbar trough, button:checked levelbar trough {
+  background-color: @grid_hover_edge;
+  border-color: @theme_selected_fg_color;
+}
+
+scale.horizontal { padding: 4px 7px; }
+scale.vertical { padding: 7px 4px; }
+
+scale highlight {
+  background: @grid_amber;
+  border-color: @grid_amber;
+  box-shadow: none;
+}
+scale highlight:disabled { background-color: @grid_edge; }
+
+scale slider {
+  background-color: @grid_control;
+  background-image: none;
+  box-shadow: none;
+  border: 1px solid @grid_amber;
+  border-radius: 0;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+scale.horizontal slider { margin: -4px 0; }
+scale.vertical slider { margin: 0 -4px; }
+
+scale slider:disabled { border-color: @grid_edge; }
+
+/* Xfce brightness and volume scales sit inside a highlighted menu row. */
+menuitem:hover:not(:disabled) scale:not(:disabled) trough {
+  background-color: @grid_hover_edge;
+  border-color: @theme_selected_fg_color;
+}
+menuitem:hover:not(:disabled) scale:not(:disabled) highlight {
+  background-color: @theme_selected_fg_color;
+}
+menuitem:hover:not(:disabled) scale:not(:disabled) slider {
+  background-color: @theme_selected_fg_color;
+  border-color: @grid_hover_edge;
+}
+
+switch slider {
+  background-color: @grid_control_edge;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+}
+
+switch:checked slider { background-color: @grid_amber; }
+
+check, radio {
+  background-color: @theme_base_color;
+  min-width: 14px;
+  min-height: 14px;
+  margin: 2px;
+}
+
+checkbutton > check, radiobutton > radio { margin: 2px 4px; }
+
+check:checked, radio:checked, check:indeterminate {
+  background-color: @theme_selected_bg_color;
+  border-color: @grid_amber;
+  color: @theme_selected_fg_color;
+}
+
+check:checked { -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); }
+check:indeterminate { -gtk-icon-source: -gtk-icontheme("list-remove-symbolic"); }
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+
+/* Terminal overlays its exit notice on live text. Paint the revealed
+ * content so the background follows the slide animation. */
+infobar > revealer > box {
+  background-color: @grid_bezel;
+  color: @theme_fg_color;
+  border-bottom: 1px solid @grid_amber;
+}
+infobar.warning > revealer > box { border-color: @grid_warning; }
+infobar.error > revealer > box { border-color: @grid_error; }
+
+.error { color: @grid_error; }
+.warning { color: @grid_warning; }
+
+headerbar button.titlebutton, .titlebar button.titlebutton {
+  border-radius: 0;
+  min-width: 19px;
+  min-height: 19px;
+  padding: 2px;
+}
+
+/* Keep disabled indicators legible even when checked. */
+button:disabled, button.flat:disabled, toolbar button:disabled,
+entry:disabled, spinbutton:disabled, switch:disabled, notebook tab:disabled,
+check:disabled, radio:disabled {
+  background-color: @theme_bg_color;
+  border-color: @grid_edge;
+  box-shadow: none;
+  color: @insensitive_fg_color;
+}
+
+button:checked:disabled, notebook tab:checked:disabled,
+check:checked:disabled, radio:checked:disabled, check:indeterminate:disabled {
+  background-color: @grid_control;
+  border-color: @insensitive_fg_color;
+}
+
+label:disabled, menuitem:disabled, row:disabled, .view:disabled,
+textview:disabled text, image:disabled, arrow:disabled {
+  color: @insensitive_fg_color;
+}
+
+row:disabled, .view:disabled, treeview.view:disabled, iconview.view:disabled {
+  background-color: @theme_base_color;
+}
+
+switch:disabled slider, scrollbar slider:disabled {
+  background-color: @grid_edge;
+}
+
+row:selected:disabled, .view:selected:disabled {
+  background-color: @grid_control;
+}
+
+/* Xfdesktop otherwise uses the selection foreground even over bare wallpaper. */
+XfdesktopIconView.view {
+  background-color: transparent;
+}
+XfdesktopIconView.view:active { color: @theme_selected_bg_color; }
+XfdesktopIconView.rubberband {
+  background-color: alpha(@theme_selected_bg_color, 0.2);
+  border: 1px solid @theme_selected_bg_color;
+  border-radius: 0;
+}
+
+XfdesktopIconView.view.label,
+XfdesktopIconView.view.label:not(:selected):backdrop {
+  background-color: transparent;
+  color: @theme_fg_color;
+  text-shadow: 0 1px 2px black, 0 0 1px black;
+}
+
+XfdesktopIconView.view.label:selected,
+XfdesktopIconView.view.label:selected:backdrop {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  text-shadow: none;
+}
+@import url("../common.css");
+@import url("../xfce-panel/panel.css");
+combobox button.combo arrow:not(:disabled) { color: inherit; }
+spinbutton > entry { border: 0; box-shadow: none; }
+button.suggested-action:not(:disabled) {
+  background: @amber;
+  color: @ink;
+  border-color: @amber;
+}
+button.suggested-action:hover:not(:disabled) { box-shadow: inset 0 0 0 2px @ink; }

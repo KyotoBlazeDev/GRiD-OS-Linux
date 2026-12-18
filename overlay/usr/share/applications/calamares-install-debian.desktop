@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install GRiD-OS
+GenericName=Calamares Installer
+Exec=calamares-install-debian
+Comment=Calamares — Installer for GRiD-OS
+Keywords=calamares;system;install;debian;installer
+Icon=/usr/share/gridos/GRiD.svg
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=true

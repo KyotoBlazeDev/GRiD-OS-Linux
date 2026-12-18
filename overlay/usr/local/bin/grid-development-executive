@@ -1,0 +1,4 @@
+#!/bin/sh
+exec xfce4-terminal --title='Development Executive' --color-bg='#1b1000' \
+    --color-text='#f6a900' --font='Compass 1101 Extended 14' \
+    --command='/bin/bash --rcfile /usr/share/gridos/development-executive.bash'

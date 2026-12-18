@@ -1,0 +1,107 @@
+@define-color amber #f6a900;
+@define-color ink #000000;
+* {
+  font-family: "Compass 1101 Extended", "Compass 1101", "DejaVu Sans Mono", monospace;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+headerbar, .titlebar, menubar, notebook > header {
+  background: @ink;
+  color: @amber;
+  border-radius: 0;
+  border-bottom: 2px solid @amber;
+  box-shadow: none;
+}
+headerbar .title, .titlebar .title { font-weight: normal; letter-spacing: 1px; }
+frame > border, popover contents, menu, tooltip, notebook > stack, scrolledwindow.frame {
+  border: 1px solid @amber;
+  border-radius: 0;
+  box-shadow: none;
+}
+button, button.flat, entry, spinbutton, notebook tab, row, modelbutton, menuitem {
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+entry {
+  background: @ink;
+  color: @amber;
+  caret-color: @amber;
+  border: 1px solid @amber;
+  padding: 3px 7px;
+}
+entry:focus, spinbutton:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px @amber;
+}
+button:hover:not(:disabled), button.flat:hover:not(:disabled),
+toolbar button:hover:not(:disabled), notebook > header tabs > tab:hover:not(:disabled),
+notebook > header tabs > tab:checked:not(:disabled), row:hover:not(:disabled),
+modelbutton:hover:not(:disabled), menuitem:hover:not(:disabled),
+listview > row:selected, row:selected, selection, .view:selected, tooltip,
+statusbar {
+  background: @amber;
+  border-color: @amber;
+  color: @ink;
+  box-shadow: none;
+}
+
+statusbar label, tooltip label, button label, row label, tab label, modelbutton label,
+menuitem label, button image, modelbutton image, menuitem image { color: inherit; }
+button:focus, button.flat:focus, toolbar button:focus {
+  box-shadow: none;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+}
+switch:checked { background: @amber; }
+switch:checked slider { background: @ink; }
+scale trough > slider:hover:not(:disabled) { background: @amber; }
+scale trough > slider:active:not(:disabled) {
+  background: @amber;
+  box-shadow: inset 0 0 0 1px @ink;
+}
+checkbutton:hover > check:not(:disabled), checkbutton:hover > radio:not(:disabled),
+radiobutton:hover > radio:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* The file form's selection strip has a black notch at its upper left. */
+list > row.activatable:selected, list > row:selected, listview > row:selected, columnview row:selected, notebook > header tabs > tab:checked:not(:disabled),
+menuitem:hover:not(:disabled), modelbutton:hover:not(:disabled),
+.xfce4-panel .tasklist button:checked {
+  background-image: url("marker.svg");
+  background-position: left top;
+  background-size: 7px 4px;
+  background-repeat: no-repeat;
+}
+list > row.activatable, list > row, listview > row, modelbutton { padding: 3px 10px; }
+checkbutton > check, checkbutton > radio, check, radio, switch, switch slider, popover contents, progressbar trough,
+progressbar progress, scale slider, scrollbar slider { border-radius: 0; }
+statusbar { margin: 0; padding: 3px 8px; }
+statusbar frame, statusbar frame > border { border: none; }
+
+/* Keep text and symbolic icons legible on inverse video controls. */
+button:checked:not(:disabled), button:active:not(:disabled),
+button.destructive-action:hover:not(:disabled), button.suggested-action:hover:not(:disabled) {
+  background-color: @amber;
+  border-color: @amber;
+  color: @ink;
+  box-shadow: none;
+}
+button:active:not(:disabled), toolbar button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @ink;
+}
+button:hover arrow, button:active arrow, button:checked arrow,
+button:hover image, button:checked image, button:active image,
+row:selected label, row:selected image, menuitem:hover arrow,
+modelbutton:hover accelerator, modelbutton:hover arrow { color: inherit; }
+entry:disabled, spinbutton:disabled, button:disabled, row:disabled {
+  background: @ink;
+  color: @grid_muted;
+  border-color: @grid_muted;
+}
+actionbar > revealer > box {
+  background: @ink;
+  border-top: 1px solid @amber;
+  color: @amber;
+}

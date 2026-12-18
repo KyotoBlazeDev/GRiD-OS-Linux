@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=GRiD Compass
+Comment=GRiD 1101 display styling for Xfce
+
+[X-GNOME-Metatheme]
+GtkTheme=GRiD-Compass
+MetacityTheme=GRiD-Compass

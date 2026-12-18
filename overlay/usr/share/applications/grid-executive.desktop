@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GRiD Executive
+Comment=Find and open applications or launch the Compass 1101
+Exec=/usr/local/bin/grid-executive
+Icon=/usr/share/gridos/GRiD-G.png
+Categories=Utility;
+Terminal=false

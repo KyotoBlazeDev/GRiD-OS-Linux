@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GRiD Compass GTK
+Comment=Browse the Compass 1101 interface and GTK controls
+Exec=/usr/share/gridos/compass-gtk/compass.py --menu
+Icon=/usr/share/gridos/GRiD-G.png
+Categories=Utility;
+Terminal=false

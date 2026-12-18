@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-XFCE-Helper
+Name=Development Executive (Bash)
+X-XFCE-Category=TerminalEmulator
+X-XFCE-Binaries=/usr/local/bin/grid-development-executive;
+X-XFCE-Commands=/usr/local/bin/grid-development-executive;
+X-XFCE-CommandsWithParameter=xfce4-terminal --execute %s;

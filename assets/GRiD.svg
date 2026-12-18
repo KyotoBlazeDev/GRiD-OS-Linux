@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="2291.5" height="646.47" version="1.1" viewBox="0 0 2291.5 646.47" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <clipPath id="clipPath14">
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m5.191 851.46h189.26v-125.94h-189.26z"/>
+  </clipPath>
+  <clipPath id="clipPath9">
+   <path transform="translate(0 2.5e-5)" d="m0 0h596v842h-596z"/>
+  </clipPath>
+  <clipPath id="clipPath10">
+   <path transform="translate(0 2.5e-5)" d="m0 0h596v842h-596z"/>
+  </clipPath>
+  <clipPath id="clipPath11">
+   <path transform="translate(0 2.5e-5)" d="m0 0h596v842h-596z"/>
+  </clipPath>
+  <clipPath id="clipPath12">
+   <path transform="translate(0 2.5e-5)" d="m0 0h596v842h-596z"/>
+  </clipPath>
+  <clipPath id="clipPath13">
+   <path transform="translate(0 2.5e-5)" d="m0 0h596v842h-596z"/>
+  </clipPath>
+ </defs>
+ <g transform="translate(-1.4557e-6 -1.0898e-5)">
+  <g transform="matrix(10 0 0 10 -197.19 -358.64)" clip-path="url(#clipPath14)" fill="#fbac18">
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m63.73 766.62v30.816h-30.054v-13.273h15.949v-4.266h-15.77c-5.097 0-5.097 4.797-5.097 4.797v12.332c0 4.797 5.097 4.797 5.097 4.797h29.875v13.274h-31.359s-17.582 0-17.582-17.989v-12.496s0-17.992 17.621-17.992z" clip-path="url(#clipPath9)"/>
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m137.71 766.62v30.817h14.055l0.05-17.543h15.77c5.098 0 5.098 4.797 5.098 4.797v12.335c0 4.797-5.098 4.797-5.098 4.797h-29.875v13.274h31.359s17.582 0 17.582-17.992v-12.493s0-17.992-17.621-17.992z" clip-path="url(#clipPath10)"/>
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m119.73 797.45h14.102v-30.828h-14.102z" clip-path="url(#clipPath11)"/>
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m119.73 815.1h14.102v-13.273h-14.102z" clip-path="url(#clipPath12)"/>
+   <path transform="matrix(1.3333 0 0 -1.3333 0 1122.7)" d="m101.36 766.62h-0.019v11.695c-0.109 5.844-6.352 5.848-6.352 5.848h-12.468v-17.543h-14.102v30.824h30.52s2.546 0 2.546 2.192c0 0 0 2.187-2.546 2.187h-30.52v13.274h31.82c8.379 0 15.176-6.391 15.176-14.278 0-3.867-1.637-7.375-4.289-9.945 2.516-2.652 4.332-6.488 4.332-12.035l-0.012-12.219z" clip-path="url(#clipPath13)"/>
+  </g>
+ </g>
+</svg>

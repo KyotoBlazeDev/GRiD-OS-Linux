@@ -1,0 +1,16 @@
+/* Continuous phosphor bars echo the selection strip in the file form. */
+progressbar > trough, levelbar > trough {
+  background: @grid_readout_bg;
+  border: 1px solid @grid_readout_edge;
+  padding: 1px;
+}
+progressbar > trough > progress, levelbar.continuous > trough > block.filled {
+  background: @grid_gauge;
+  border: none;
+}
+progressbar.horizontal > trough > progress { min-height: 8px; }
+progressbar.vertical > trough > progress { min-width: 8px; }
+button:checked progressbar > trough > progress,
+button:checked levelbar.continuous > trough > block.filled {
+  background: @theme_selected_fg_color;
+}

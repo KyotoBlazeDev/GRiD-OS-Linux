@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Development Executive (Bash)
+Exec=/usr/local/bin/grid-development-executive
+Icon=/usr/share/gridos/GRiD-G.png
+Terminal=false
+Categories=System;TerminalEmulator;

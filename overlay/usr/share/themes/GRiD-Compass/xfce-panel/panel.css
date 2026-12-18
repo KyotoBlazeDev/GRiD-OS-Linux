@@ -1,0 +1,75 @@
+/* Match the date and clock band above the file form. */
+.xfce4-panel.background, #XfcePanelWindow.xfce4-panel {
+  background: @ink;
+  color: @amber;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 -2px @amber;
+}
+.xfce4-panel.vertical, #XfcePanelWindow.xfce4-panel.vertical {
+  box-shadow: inset -2px 0 @amber;
+}
+.xfce4-panel button, .xfce4-panel button.flat {
+  background: @ink;
+  color: @amber;
+  margin: 1px 0 3px;
+  padding: 0 4px;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+  box-shadow: none;
+}
+.xfce4-panel #sn-button { padding: 0 1px; }
+.xfce4-panel #clock-button {
+  padding: 0 8px;
+  border-left: 1px solid @amber;
+}
+.xfce4-panel #clock-button label { font-weight: normal; }
+.xfce4-panel button:hover:not(:disabled),
+.xfce4-panel button:checked, .xfce4-panel .tasklist button:checked {
+  background-color: @amber;
+  color: @ink;
+  border-color: @ink;
+  box-shadow: none;
+}
+.xfce4-panel button:checked:not(:disabled) {
+  box-shadow: inset 0 0 0 2px @ink;
+}
+.xfce4-panel .tasklist button:checked:not(:disabled) {
+  box-shadow: none;
+}
+.xfce4-panel button:checked:hover:not(:disabled),
+.xfce4-panel .tasklist button:checked:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @ink;
+}
+.xfce4-panel button:active:not(:disabled),
+.xfce4-panel .tasklist button:checked:active:not(:disabled) {
+  background-color: @amber;
+  color: @ink;
+  box-shadow: inset 0 0 0 3px @ink;
+}
+.xfce4-panel button label, .xfce4-panel button image {
+  color: inherit;
+  text-shadow: none;
+}
+.xfce4-panel button:disabled { color: @grid_muted; }
+.xfce4-panel separator { background: @amber; margin: 4px 2px; }
+
+/* libwnck paints the workspace and its miniature windows with this node. */
+.xfce4-panel wnck-pager {
+  background: @ink;
+  color: @amber;
+  box-shadow: inset 0 0 0 1px @grid_muted;
+}
+.xfce4-panel wnck-pager:hover {
+  background: #402c00;
+  box-shadow: inset 0 0 0 1px @amber;
+}
+.xfce4-panel wnck-pager:selected {
+  background: @amber;
+  color: @ink;
+  box-shadow: inset 0 0 0 1px @amber;
+}
+.xfce4-panel wnck-pager:selected:hover {
+  box-shadow: inset 0 0 0 1px @ink, inset 0 0 0 2px @amber;
+}
