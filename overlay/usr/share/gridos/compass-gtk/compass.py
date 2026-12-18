@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """GRiD Compass theme preview for GTK 3 and 4."""
 import argparse
+import ctypes
 from datetime import datetime
 from pathlib import Path
 from platform import release
@@ -21,10 +22,11 @@ gi.require_version('Gdk', version)
 from gi.repository import Gtk, Gdk, Gio, GLib, GdkPixbuf, Pango
 
 root = Path(__file__).resolve().parent
+share = root.parent.parent
 loop = GLib.MainLoop()
-import ctypes
 fontconfig = ctypes.CDLL("libfontconfig.so.1")
-fontconfig.FcConfigAppFontAddFile(None, bytes(Path("/usr/share/fonts/truetype/gridos/Compass1101Extended.ttf")))
+font = share / 'fonts/truetype/gridos/Compass1101Extended.ttf'
+fontconfig.FcConfigAppFontAddFile(None, bytes(font))
 win = Gtk.Window(title='GRiD Compass • GTK ' + args.gtk)
 win.set_resizable(False)
 
@@ -44,7 +46,8 @@ if four:
 else:
     win.connect('delete-event', media_in_progress)
     win.connect('destroy', lambda *_: loop.quit())
-for path in [Path("/usr/share/themes/GRiD-Compass") / ('gtk-' + version) / 'gtk.css', root / 'menu.css']:
+theme = share / 'themes/GRiD-Compass' / ('gtk-' + version) / 'gtk.css'
+for path in (theme, root / 'menu.css'):
     css = Gtk.CssProvider()
     css.load_from_path(str(path))
     if four:
@@ -87,7 +90,7 @@ programs = [
     ('GRiD 53', 'Font', 'Xfce Appearance', 'xfce-ui-settings.desktop'),
     ('GRiD 64', 'Font', 'Xfce Appearance', 'xfce-ui-settings.desktop'),
     ('GRiD 80', 'Font', 'Xfce Appearance', 'xfce-ui-settings.desktop'),
-    ('GRiDManager', 'Run Sign-on', 'Thunar', 'thunar.desktop'),
+    ('GRiDManager', 'Run Sign-on', None, None),
     ('Hard', 'Untyped', 'Thunar', 'thunar.desktop'),
     ('Initialize Media', 'Run', None, None),
     ('MediaRepair', 'Run', 'GNOME Disks', 'org.gnome.DiskUtility.desktop'),
@@ -173,8 +176,8 @@ help_text.get_buffer().set_text(
     "Title      Identifies the selected entry. Names in parentheses show the Linux app it opens.\n\n"
     "Kind       Shows the historical classification, such as Run or Device.\n\n"
     "Password   Completes the historical form. Linux applications handle their own authentication.\n\n"
-    "Sign-on    GRiDManager opens an editable connection form. Tab moves between fields. "
-    "The form runs locally and has no connection service.\n\n"
+    "GRiDManager opens a command menu. Sign-on and Edit Sign-on form open the connection "
+    "fields. Sign-off clears the local form directly. The form has no connection service.\n\n"
     "Printers   Opens Printer Settings. GRiDPrint opens Writer, with print options in its File menu.\n\n"
     "MediaRepair opens GNOME Disks. Select a volume and use its menu to check or repair "
     "a supported filesystem.\n\n"
@@ -235,10 +238,13 @@ class SignOnForm(CompassForm):
         self.footer = self.place(Gtk.Button(label=self.instruction), 0, 229, 320, 11, 'accept')
         self.footer.connect('clicked', self.submit)
 
-    def start(self):
+    def clear(self):
         for entry in self.entries:
             entry.set_text('')
         self.entries[0].set_text('GRiDlink')
+
+    def start(self):
+        self.password.set_text('')
         self.footer.set_label(self.instruction)
 
     def advance(self, _, index):
@@ -255,6 +261,93 @@ class SignOnForm(CompassForm):
                 return
         self.password.set_text('')
         self.footer.set_label('Sign-on unavailable. No connection service configured.')
+
+
+class ManagerForm(CompassForm):
+    commands = (
+        ('', '', 'Sign-on'),
+        ('', '', 'Sign-off'),
+        ('', '', 'Edit Sign-on form'),
+        ('', '', 'Set time'),
+        ('', '', 'Assign password'),
+        ('', '', 'Add or remove a device'),
+        ('', '', 'Select start-up file'),
+        ('', '', 'Cancel start-up file'),
+        ('', '', 'Change file protection'),
+        ('Duplicate', 'D', 'Duplicate files'),
+        ('Erase', 'E', 'Erase subjects or files'),
+        ('Move', 'M', 'Move files'),
+        ('Options', 'O', 'Set system characteristics'),
+        ('Quit', 'Q', 'Quit'),
+        ('Transfer', 'T', 'Write, Exchange, Print files'),
+        ('Usage', 'U', 'Show memory and device usage'),
+        ('Cancel', 'Esc', 'Cancel'),
+    )
+    instruction = 'Commands: Select item and confirm'
+
+    def __init__(self):
+        super().__init__()
+        self.place(Gtk.Box(), 0, 26, 320, 184, 'frame')
+        self.buttons = []
+        self.index = 0
+        for index, (title, shortcut, description) in enumerate(self.commands):
+            row = Gtk.Box()
+            for value, width in ((title, 128), (f'Ctrl+{shortcut}' if shortcut else '', 118),
+                                 (description, 345)):
+                field = Gtk.Label(label=value, xalign=0)
+                field.set_size_request(width, -1)
+                put(row, field)
+            button = self.place(Gtk.Button(), 8, 31 + index * 10, 303, 10, 'file')
+            if four:
+                button.set_child(row)
+            else:
+                button.add(row)
+            button.connect('clicked', self.clicked, index)
+            self.buttons.append(button)
+        self.footer = self.place(Gtk.Button(label=self.instruction), 0, 209, 320, 31, 'accept')
+        self.footer.connect('clicked', lambda *_: self.run_selected())
+
+    def select(self, index):
+        self.buttons[self.index].set_name('file')
+        self.index = index % len(self.buttons)
+        button = self.buttons[self.index]
+        button.set_name('manager-selected')
+        button.grab_focus()
+        self.footer.set_label(self.instruction)
+
+    def clicked(self, _, index):
+        self.select(index)
+        self.run_selected()
+
+    def run_selected(self):
+        title, _, description = self.commands[self.index]
+        if description in ('Sign-on', 'Edit Sign-on form'):
+            sign_on.start()
+            show_form('sign-on')
+        elif description == 'Sign-off':
+            sign_on.clear()
+            self.footer.set_label('Signed off. Local sign-on fields cleared.')
+        elif title in ('Quit', 'Cancel'):
+            show_form('files')
+        else:
+            self.footer.set_label(f'{title or description} is unavailable in Compass GTK.')
+
+    def shortcut(self, code, modifiers):
+        if code in (Gdk.KEY_Up, Gdk.KEY_Down):
+            self.select(self.index + (1 if code == Gdk.KEY_Down else -1))
+        elif code in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_space):
+            self.run_selected()
+        elif modifiers & Gdk.ModifierType.CONTROL_MASK:
+            letter = Gdk.keyval_name(Gdk.keyval_to_upper(code))
+            for index, (_, shortcut, _) in enumerate(self.commands):
+                if letter and shortcut == letter:
+                    self.select(index)
+                    self.run_selected()
+                    return True
+            return False
+        else:
+            return False
+        return True
 
 
 class FileForm(CompassForm):
@@ -532,7 +625,10 @@ FileForm('files', files, 11, 295, 182, 218)
 FileForm('kind', [('Com', ''), ('Run', ''), ('Sign-on', '')], 104, 109, 192, 218)
 FileForm('password', [], 0, 0, 202, 7)
 sign_on = SignOnForm()
+sign_on.clear()
 stack.add_named(sign_on, 'sign-on')
+manager = ManagerForm()
+stack.add_named(manager, 'manager')
 media_pages = {'Duplicate Media': MediaForm(False), 'Initialize Media': MediaForm(True)}
 for name, page in media_pages.items():
     stack.add_named(page, name)
@@ -540,6 +636,10 @@ for name, page in media_pages.items():
 
 def show_form(name):
     global current
+    if name == 'manager':
+        stack.set_visible_child_name(name)
+        manager.select(manager.index)
+        return
     if name == 'sign-on':
         stack.set_visible_child_name(name)
         sign_on.entries[0].grab_focus()
@@ -591,9 +691,9 @@ def confirm():
             main_menu()
     elif current == 'kind':
         file_kind = page.fields[3].get_text()
-        if file_kind in ('Sign-on', 'Run Sign-on'):
-            sign_on.start()
-            show_form('sign-on')
+        if programs[file_index][0] == 'GRiDManager':
+            show_form('manager')
+            manager.select(0)
         else:
             show_form('password')
     elif page.index < 0:
@@ -638,6 +738,11 @@ def key(code, modifiers):
     elif code == Gdk.KEY_Escape:
         if page == 'help':
             show_form(help_return_page)
+        elif page == 'sign-on':
+            sign_on.password.set_text('')
+            show_form('manager')
+        elif page == 'manager':
+            show_form('files')
         elif form.error:
             show_form(current)
         else:
@@ -648,8 +753,8 @@ def key(code, modifiers):
                                and code in (Gdk.KEY_question, Gdk.KEY_slash)):
         if page != 'help':
             help_return_page = page
-            help_footer.set_label('Esc · Return to Sign-on' if page == 'sign-on'
-                                  else 'Esc · Return to the File Form')
+            destination = {'sign-on': 'Sign-on', 'manager': 'GRiDManager'}.get(page, 'the File Form')
+            help_footer.set_label(f'Esc · Return to {destination}')
             stack.set_visible_child_name('help')
             help_scroll.get_vadjustment().set_value(0)
             help_text.grab_focus()
@@ -669,6 +774,8 @@ def key(code, modifiers):
     elif code == Gdk.KEY_F3:
         main_menu()
         pages[current].message(True)
+    elif page == 'manager':
+        return manager.shortcut(code, modifiers)
     elif page == 'sign-on' and code in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and (
             modifiers & Gdk.ModifierType.CONTROL_MASK):
         sign_on.submit()

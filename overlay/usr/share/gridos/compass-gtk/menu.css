@@ -1,7 +1,7 @@
 * { font-size: 20px; }
 #frame { border: 2px solid @amber; }
 #rule { background: @amber; }
-#chosen, #file {
+#chosen, #file, #manager-selected {
   background: transparent;
   color: @amber;
   padding: 0 6px 0 8px;
@@ -12,6 +12,7 @@
   box-shadow: none;
   transition: none;
 }
+#manager-selected { box-shadow: inset 0 0 0 2px @amber; }
 #chosen { background: transparent; color: @ink; }
 #file:hover, #chosen:hover {
   box-shadow: inset 0 0 0 1px currentColor;

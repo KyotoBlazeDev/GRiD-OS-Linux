@@ -6,6 +6,12 @@ Compass program labels include the Linux application they open. **Do (Bash)** op
 
 [Project support and issues](https://github.com/KyotoBlazeDev/GRiD-OS-Linux/issues) · [Source on main](https://github.com/KyotoBlazeDev/GRiD-OS-Linux/tree/main)
 
+## Showcase
+
+| Compass 1101 in MAME | Compass GTK in QEMU |
+| --- | --- |
+| <img src="assets/showcase/gridmanager-mame.png" width="480" alt="Original amber GRiDManager command menu on a Compass 1101 in MAME"> | <img src="assets/showcase/gridmanager-gtk-qemu.png" width="480" alt="GRiDManager command menu in Compass GTK on the GRiD-OS live desktop in QEMU"> |
+
 ## Build
 
 Use the Debian 13.8 amd64 Xfce live ISO and install the build dependencies `xorriso`, `squashfs-tools`, `imagemagick` (with the `magick` command), and `python3`. The build runs as a regular user.
