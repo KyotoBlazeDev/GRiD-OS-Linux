@@ -1,0 +1,47 @@
+# Debian live-build generated directories
+/chroot/
+/binary/
+/cache/
+/.build/
+/.tmp/
+
+# Generated disk images
+*.iso
+*.img
+*.wic
+*.qcow2
+*.vmdk
+*.vdi
+
+# Generated packages
+*.deb
+*.udeb
+*.changes
+*.buildinfo
+
+# Build logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# IDE settings
+.vscode/
+.idea/
+
+# Private signing keys
+*.key
+*.pem
+*.p12
+*.gpg
+
+# Environment secrets
+.env
+.env.local
