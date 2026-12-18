@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Create GRiD Executive desktop shortcut
+Exec=/usr/local/bin/grid-desktop-shortcut executive
+OnlyShowIn=XFCE;
+NoDisplay=true

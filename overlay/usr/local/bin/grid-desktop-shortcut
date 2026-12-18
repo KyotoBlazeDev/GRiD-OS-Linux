@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+    executive) entry=grid-executive.desktop ;;
+    installer) entry=calamares-install-debian.desktop ;;
+    *) exit 2 ;;
+esac
+
+source="/usr/share/applications/$entry"
+desktop=$(xdg-user-dir DESKTOP)
+[ -f "$source" ] && [ -n "$desktop" ] && [ "$desktop" != "$HOME" ] || exit 0
+mkdir -p -- "$desktop"
+shortcut="$desktop/$entry"
+
+# Never overwrite a user-supplied file or follow a user-supplied symlink.
+if [ ! -e "$shortcut" ] && [ ! -L "$shortcut" ]; then
+    temporary=$(mktemp -- "$desktop/.$entry.XXXXXX")
+    trap 'rm -f -- "$temporary"' EXIT
+    install -m 0755 -- "$source" "$temporary"
+    ln -T -- "$temporary" "$shortcut" || exit 0
+fi
+
+# Xfce verifies the checksum against the launcher bytes at execution time.
+[ ! -L "$shortcut" ] && [ -f "$shortcut" ] && cmp -s -- "$source" "$shortcut" || exit 0
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+    *:XFCE:*)
+        checksum=$(sha256sum -- "$source")
+        chmod u+x -- "$shortcut"
+        gio set -t string "$shortcut" metadata::xfce-exe-checksum "${checksum%% *}"
+        gio set -t string "$shortcut" metadata::trusted true
+        touch -m -- "$shortcut"
+        ;;
+esac

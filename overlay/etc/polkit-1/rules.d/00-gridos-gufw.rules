@@ -1,0 +1,6 @@
+// Preserve GUFW's authentication requirement ahead of Debian Live's sudo rule.
+polkit.addRule(function (action, subject) {
+    if (action.id === "com.ubuntu.pkexec.gufw" && subject.local && subject.active) {
+        return polkit.Result.AUTH_ADMIN;
+    }
+});
