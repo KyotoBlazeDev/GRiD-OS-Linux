@@ -41,7 +41,11 @@ cat > "$stage/$xfce/xfwm4.xml" <<'EOF'
   </property>
 </channel>
 EOF
-sed -i -E 's/^(PRETTY_NAME|NAME)=.*/\1="GRiD-OS"/' "$stage/"{etc,usr/lib}/os-release
+sed -i -E \
+    -e 's/^(PRETTY_NAME|NAME)=.*/\1="GRiD-OS"/' \
+    -e '/^ID_LIKE=/d' \
+    -e 's/^ID=.*/ID=gridos\nID_LIKE=debian/' \
+    "$stage/"{etc,usr/lib}/os-release
 sed -i -e 's/Debian GNU\/Linux/GRiD-OS/g' \
     -e 's/Debian 13/GRiD-OS 13/g' -e 's/:    Debian$/:    GRiD-OS/' \
     -e 's/: Debian$/: GRiD-OS/' "$stage/$installer/branding.desc"

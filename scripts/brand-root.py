@@ -37,7 +37,7 @@ with source.open("rb") as original:
 
     replacements = {}
     for path in stage.rglob("*"):
-        if path.is_file() and "__pycache__" not in path.parts:
+        if (path.is_file() or path.is_symlink()) and "__pycache__" not in path.parts:
             replacements[path.relative_to(stage).as_posix()] = path
 
     raster = assets / '.logo-raster.png'
@@ -84,6 +84,9 @@ with source.open("rb") as original:
         for name in sorted(directories):
             branded.write(f"{name} d 755 0 0\n".encode())
         for name, path in sorted(replacements.items()):
+            if path.is_symlink():
+                branded.write(f"{name} s 777 0 0 {path.readlink()}\n".encode())
+                continue
             command = "cat " + shlex.quote(str(path.resolve()))
             mode = 0o755 if path.stat().st_mode & 0o111 else 0o644
             branded.write(f"{name} f {mode:o} 0 0 {command}\n".encode())
