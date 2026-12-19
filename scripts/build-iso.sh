@@ -86,6 +86,22 @@ cp "$stage/$desktop/wallpaper/contents/images/1920x1080.svg" "$stage/$wallpapers
 for name in debian-logo welcome slide1; do
     cp "$work/amber.png" "$stage/$installer/$name.png"
 done
+
+# Keep Plymouth's password and status callbacks from the base theme.
+base_theme=usr/share/plymouth/themes/ceratopsian
+plymouth_theme=usr/share/plymouth/themes/gridos-amber
+mkdir -p "$stage/$plymouth_theme"
+for file in password_dot.png password_field.png; do
+    unsquashfs -cat "$work/base.squashfs" "$base_theme/$file" > "$stage/$plymouth_theme/$file"
+done
+unsquashfs -cat "$work/base.squashfs" "$base_theme/ceratopsian.script" | sed \
+    -e 's/0.1484, 0.2266, 0.2773/0.098, 0.078, 0.059/g' \
+    -e 's|frilldim.logo.x,frilldim.logo.y,-4|(Window.GetWidth() - logo.GetWidth()) / 2,Window.GetHeight() / 3,-4|' \
+    > "$stage/$plymouth_theme/gridos-amber.script"
+magick "$work/amber.png" -resize 440x "PNG32:$stage/$plymouth_theme/logo.png"
+magick -size 1437x1441 xc:none "PNG32:$stage/$plymouth_theme/frill.png"
+cp "$stage/$plymouth_theme/frill.png" "$stage/$plymouth_theme/glow.png"
+
 python3 scripts/brand-root.py "$work/base.pseudo" "$stage" "$work/root.pseudo"
 mkdir "$work/empty"
 mksquashfs "$work/empty" "$work/filesystem.squashfs" -pf "$work/root.pseudo" \
