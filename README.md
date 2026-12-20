@@ -109,6 +109,10 @@ GRiD Compass GTK is sourced from the local GRID-Compass-GTK project. Its theme l
 
 The desktop G icon is cropped from the local Compass GRUB theme’s startup artwork.
 
+## Provenance, trademarks, and asset review
+
+GRiD-OS-Linux does not distribute proprietary GRiD Compass boot ROMs (`grid1101`) or GRiD-OS `.bubble` images; users must supply those separately for MAME. While no public enforcement assertions by AST or Samsung have been documented for legacy GRiD assets, that alone does not establish redistribution rights—ROM-derived fonts, historical GRiD-OS captures, and trademark usage remain subject to independent review. See [TRADEMARKS.md](TRADEMARKS.md) for details.
+
 ## Compass applications and help
 
 **@SystemErrors** shows failed system units and up to 100 system journal
