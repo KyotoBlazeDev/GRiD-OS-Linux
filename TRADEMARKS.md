@@ -7,7 +7,7 @@
 ## 1. Third-Party Trademarks
 
 * **GRiD / GRiD Compass / GRiD-OS:** Historical names and marks originating with Grid Systems Corporation (whose computer hardware division and associated IP later passed through Tandy Corporation, AST Research, and Samsung Electronics). Used strictly in a descriptive and historical reference capacity to identify the inspiration and MAME emulation target of this project.
-* **Debian:** **Debian** is a registered trademark owned by Software in the Public Interest, Inc. (SPI). GRiD-OS-Linux is an independent derivative built from Debian 13 Trixie and is not an official Debian release. See the [Debian Trademark Policy](https://debian.org).
+* * **Debian:** **Debian** is a registered trademark owned by Software in the Public Interest, Inc. (SPI). GRiD-OS-Linux is an independent derivative built from Debian 13 Trixie and is not an official Debian release. See the [Debian Trademark Policy](https://www.debian.org/trademark).
 * **Xfce:** **Xfce** is a registered trademark of Olivier Fourdan.
 * **Linux:** **Linux®** is the registered trademark of Linus Torvalds in the U.S. and other countries.
 * **MAME:** **MAME** is a trademark of Gregory Ember / MAMEdev.
