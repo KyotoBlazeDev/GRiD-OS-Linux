@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GRiD Executive (Python)
+Comment=Find and run Linux applications with the PyGObject Executive
+Exec=/usr/local/bin/grid-executive-python
+Icon=/usr/share/gridos/GRiD-G.png
+Categories=Utility;
+Terminal=false

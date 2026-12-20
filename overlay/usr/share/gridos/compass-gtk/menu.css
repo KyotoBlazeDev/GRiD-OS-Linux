@@ -53,3 +53,16 @@ textview, textview text {
   background: @ink;
   color: @amber;
 }
+
+#usage-screen { background: @ink; }
+#usage-strip {
+  background: @amber;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+#usage-strip label { color: @ink; font-size: 17px; }

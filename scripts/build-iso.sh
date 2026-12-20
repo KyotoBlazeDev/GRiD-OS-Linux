@@ -2,9 +2,11 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 iso=$(realpath -- "${1:-$HOME/Downloads/debian-live-13.8.0-amd64-xfce.iso}")
+make check-build-deps
 mkdir -p .build dist
 work=$(mktemp -d .build/iso.XXXXXX)
 trap 'rm -rf -- "$work"' EXIT
+make BUILD_DIR="$work/executive" all
 xorriso -osirrox on -indev "$iso" \
     -extract /live/filesystem.squashfs "$work/base.squashfs" \
     -extract /boot/grub/grub.cfg "$work/grub.cfg" \
@@ -12,10 +14,22 @@ xorriso -osirrox on -indev "$iso" \
     -extract /isolinux/menu.cfg "$work/menu.cfg" \
     -extract /isolinux/live.cfg "$work/live.cfg" \
     -extract /md5sum.txt "$work/md5sum.txt"
+# This overlay and the installer branding target Debian 13 Trixie.
+unsquashfs -cat "$work/base.squashfs" usr/lib/os-release > "$work/base-os-release"
+if ! grep -qxE 'ID=debian|ID="debian"' "$work/base-os-release" ||
+   ! grep -qxE 'VERSION_ID=13|VERSION_ID="13"' "$work/base-os-release" ||
+   ! grep -qxE 'VERSION_CODENAME=trixie|VERSION_CODENAME="trixie"' "$work/base-os-release"; then
+    echo "GRiD-OS requires a Debian 13 Trixie Xfce live ISO." >&2
+    exit 1
+fi
 chmod u+w "$work/"*.{cfg,txt}
 unsquashfs -no-progress -processors 6 -pf "$work/base.pseudo" "$work/base.squashfs"
 
 stage="$work/stage"
+install -Dm755 "$work/executive/grid-executive-gtk3" "$stage/usr/libexec/gridos/grid-executive-gtk3"
+install -Dm755 "$work/executive/grid-executive-gtk4" "$stage/usr/libexec/gridos/grid-executive-gtk4"
+install -Dm755 "$work/executive/grid-compass-gtk3" "$stage/usr/libexec/gridos/grid-compass-gtk3"
+install -Dm755 "$work/executive/grid-compass-gtk4" "$stage/usr/libexec/gridos/grid-compass-gtk4"
 desktop=usr/share/desktop-base/ceratopsian-theme
 installer=etc/calamares/branding/debian
 mkdir -p "$stage/"{"$desktop/grub","$desktop/login","$desktop/wallpaper/contents/images","$installer",etc,usr/lib}
@@ -114,7 +128,7 @@ sed -i 's/Boot menu/GRiD-OS/' "$work/menu.cfg"
 sed -i '/^# Installer (if any)/,/^submenu '\''Utilities/{ /^submenu '\''Utilities/!d; }' "$work/grub.cfg"
 sed -i '/^include install.cfg$/d' "$work/menu.cfg"
 cp "$stage/usr/share/gridos/CREDITS" "$work/CREDITS"
-printf '%s\n' 'GRiD-OS 13 amd64 Live (Debian 13.8 Xfce base)' > "$work/info"
+printf '%s\n' 'GRiD-OS 13 amd64 Live (Debian 13 Trixie Xfce base)' > "$work/info"
 
 declare -a mappings=()
 while read -r file target; do

@@ -1,63 +1,16 @@
-# GRiD Compass 1101
+# GRiD Compass file forms
 
-![Startup](startup.png)
-![Interactive GTK menu](menu.png)
+Run `grid-compass --menu` for GTK 3 or `grid-compass --gtk 4 --menu` for GTK 4.
+Run `grid-compass-python --menu` for the Python edition.
+Choose Programs and then a title. Type a prefix or use the arrow, Page, or
+Tab keys. Enter confirms Subject, Title, and Kind. Press F1 or Ctrl+? for help.
 
-Run `./compass.py` for GTK 3 or `./compass.py --gtk 4` for GTK 4.
-Debian packages include python3-gi, libfontconfig1 and gir1.2-gtk-3.0 or
-gir1.2-gtk-4.0. The preview loads its font and theme locally.
+Select GRiDManager and confirm Kind to open Commands. Ctrl+U or Enter on
+Usage shows the memory strip. Esc returns to Commands. The existing
+removable-media frontend runs separately.
 
-Any key skips the splash. Use `--menu` to start at the Subject prompt.
-Press Down and Enter to choose Programs. Move through the list to update
-Title and Kind. Press Enter to open Kind. Accept the current value with
-Enter or choose Com, Run or Sign-on. Press Enter again at Password to
-preview GTK controls. Mouse users can click a choice or confirm with the
-amber footer. Esc resets the form or dismisses help and errors.
-
-![Kind selection in MAME](assets/kind.png)
-
-The selected subject, selected file and Kind references came from a
-GRiD 1101 MAME session on 16 December 2026. The demo covers the visible
-file list and the form sequence. It does not implement the full OS.
-
-Press F1 or ? for the original CODE-? help screen. F2 replays startup.
-Confirming a blank selection shows system error 34. F3 previews this error.
-Use Esc or move the selection to dismiss it.
-
-This is a theme demonstration. Every file opens the same control gallery.
-No GRiD programs run and the Password prompt collects no input. The date
-and clock are live. The selector, prompt outlines, footer and help use
-original MAME pixels. The rows and file details use the ROM font.
-
-## GRUB startup menu
-
-The [GRUB theme](grub/README.md) includes a bottom-right activity indicator,
-a QEMU preview and separate setup instructions. The GTK installer leaves
-the bootloader unchanged.
-
-## Desktop theme
-
-![GTK 3 widgets, sample panel buttons and Xfwm4 frame](assets/gtk3-xfwm.png)
-![GTK 4 controls](assets/gtk4.png)
-
-The theme uses black surfaces, amber file selections with a notched edge,
-outlined fields and an inverted status bar. Xfwm4 uses an amber active
-title strip and a black inactive title strip. The GTK 3 panel stylesheet
-styles existing panel items without moving plugins or replacing icons.
-
-## Xfce installation
-
-Run `sh install.sh` from the extracted package. Select GRiD-Compass under
-Appearance → Style. In Window Manager → Style choose GRiD-Compass for 1× or
-GRiD-Compass-xhdpi for 2×. For matching window titles, choose Compass 1101
-in Window Manager. The font is clearest at multiples of 10 pixels.
-The panel CSS loads with GTK 3. Applications using their own styles may
-override the theme. The installer leaves existing selections intact.
-
-To uninstall, switch back to the previous style and title font. Remove the
-GRiD-Compass and GRiD-Compass-xhdpi folders under ~/.local/share/themes
-and adjust the path for XDG_DATA_HOME. Keep the font if it was already installed.
-The installer preserves existing theme folders and reuses an identical font.
+The notes below describe the provenance of the assets from the earlier GTK
+preview. They are reference material for the native application.
 
 ## Sources and rebuilding
 

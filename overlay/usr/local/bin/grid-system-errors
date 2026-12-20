@@ -1,0 +1,46 @@
+#!/bin/sh
+
+show_errors() {
+    if [ "$1" = administrator ]; then
+        set -- /usr/bin/pkexec --disable-internal-agent /usr/bin/journalctl
+    else
+        set -- /usr/bin/journalctl
+    fi
+    "$@" --system --boot --priority=err --lines=100 --output=short-iso --no-pager
+}
+
+printf '%s\n\n' '@SystemErrors — Linux system diagnostics'
+printf '%s\n' 'Failed system units'
+if ! /usr/bin/systemctl --system --failed --no-pager --plain; then
+    printf '%s\n' 'Failed unit status is unavailable.'
+fi
+
+printf '\n%s\n' 'System journal errors from this boot (current user)'
+if ! show_errors user; then
+    printf '%s\n' 'The system journal could not be read with current permissions.'
+fi
+
+if [ -t 0 ]; then
+    if [ -x /usr/bin/pkexec ]; then
+        printf '\n%s' 'Press A then Enter to request administrator journal access, or Enter to close: '
+        if IFS= read -r answer; then
+            case "$answer" in
+                a|A)
+                    printf '\n%s\n' 'System journal errors from this boot (administrator view)'
+                    show_errors administrator
+                    case "$?" in
+                        0) ;;
+                        126) printf '%s\n' 'Authentication canceled.' ;;
+                        127) printf '%s\n' 'Administrator access was denied or the desktop authentication agent is unavailable.' ;;
+                        *) printf '%s\n' 'The administrator journal query failed.' ;;
+                    esac
+                    printf '\n%s' 'Press Enter to close: '
+                    IFS= read -r answer || :
+                    ;;
+            esac
+        fi
+    else
+        printf '\n%s' 'Desktop administrator authentication is unavailable. Press Enter to close: '
+        IFS= read -r answer || :
+    fi
+fi

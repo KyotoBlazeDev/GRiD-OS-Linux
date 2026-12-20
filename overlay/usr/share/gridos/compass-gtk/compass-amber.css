@@ -1,0 +1,45 @@
+@define-color compass_amber #f6a900;
+@define-color compass_ink #000000;
+
+#compass, #compass *,
+#compass-media, #compass-media *,
+window.dialog, window.dialog *,
+messagedialog, messagedialog *,
+popover, popover * {
+  color: @compass_amber;
+  caret-color: @compass_amber;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+#compass, #compass entry, #compass textview, #compass textview text,
+#compass-media, #compass-media button, #compass-media dropdown,
+window.dialog, window.dialog button, messagedialog, messagedialog button,
+popover contents, popover list, popover row {
+  background-color: @compass_ink;
+  background-image: none;
+  border-color: @compass_amber;
+  box-shadow: none;
+}
+#compass #field-input {
+  box-shadow: inset 0 0 0 1px @compass_amber;
+}
+#compass #chosen, #compass #chosen *,
+#compass #accept, #compass #accept *,
+#compass #usage-strip, #compass #usage-strip *,
+#compass entry selection, #compass textview text selection,
+#compass-media button:focus, #compass-media button:focus *,
+popover row:selected, popover row:selected * {
+  background-color: @compass_amber;
+  color: @compass_ink;
+  caret-color: @compass_ink;
+}
+#compass scrollbar trough { background: @compass_ink; border-color: @compass_amber; }
+#compass scrollbar slider { background: @compass_amber; border-color: @compass_ink; }
+
+#compass-media button, #compass-media dropdown,
+window.dialog button, messagedialog button, popover contents {
+  border-radius: 0;
+  outline-color: @compass_amber;
+  box-shadow: none;
+}
+#compass-media button:focus { outline-color: @compass_ink; }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GRiD Compass (Python)
+Comment=Browse the Compass file forms and GRiDManager in PyGObject
+Exec=/usr/local/bin/grid-compass-python --menu
+Icon=/usr/share/gridos/GRiD-G.png
+Categories=Utility;
+Terminal=false

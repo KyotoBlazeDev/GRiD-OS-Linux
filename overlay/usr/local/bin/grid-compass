@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+backend=3
+if [ "${1:-}" = "--gtk" ]; then
+    backend=${2:-}
+    shift
+    if [ "$#" -gt 0 ]; then
+        shift
+    fi
+fi
+case "$backend" in
+    3|4) exec "/usr/libexec/gridos/grid-compass-gtk$backend" "$@" ;;
+    *) echo "Usage: grid-compass [--gtk 3|4]" >&2; exit 2 ;;
+esac

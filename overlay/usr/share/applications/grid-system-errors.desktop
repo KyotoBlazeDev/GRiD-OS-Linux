@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Errors
+Comment=Read failed system units and recent system journal errors
+Exec=/usr/local/bin/grid-system-errors
+Icon=utilities-terminal
+Terminal=true
+Categories=System;Monitor;

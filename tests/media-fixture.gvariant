@@ -1,0 +1,32 @@
+{
+  '/org/freedesktop/UDisks2/drives/Fixture': {
+    'org.freedesktop.UDisks2.Drive': {
+      'Removable': <true>, 'MediaAvailable': <true>, 'ConnectionBus': <'usb'>,
+      'TimeDetected': <uint64 21>, 'TimeMediaDetected': <uint64 23>
+    }
+  },
+  '/org/freedesktop/UDisks2/block_devices/fixture': {
+    'org.freedesktop.UDisks2.Block': {
+      'Drive': <objectpath '/org/freedesktop/UDisks2/drives/Fixture'>,
+      'Size': <uint64 1000000>, 'DeviceNumber': <uint64 257>, 'Device': <b'/dev/grid-test'>,
+      'HintIgnore': <false>, 'HintSystem': <false>, 'ReadOnly': <false>,
+      'IdUUID': <''>, 'IdType': <''>, 'IdUsage': <''>, 'CryptoBackingDevice': <objectpath '/'>,
+      'MDRaid': <objectpath '/'>, 'MDRaidMember': <objectpath '/'>
+    },
+    'org.freedesktop.UDisks2.PartitionTable': {}
+  },
+  '/org/freedesktop/UDisks2/block_devices/fixture1': {
+    'org.freedesktop.UDisks2.Block': {
+      'Drive': <objectpath '/org/freedesktop/UDisks2/drives/Fixture'>,
+      'Size': <uint64 900000>, 'DeviceNumber': <uint64 258>, 'Device': <b'/dev/grid-test1'>,
+      'HintIgnore': <false>, 'HintSystem': <false>, 'ReadOnly': <false>,
+      'IdUUID': <'fs-uuid'>, 'IdType': <'vfat'>, 'IdUsage': <'filesystem'>,
+      'CryptoBackingDevice': <objectpath '/'>, 'MDRaid': <objectpath '/'>, 'MDRaidMember': <objectpath '/'>
+    },
+    'org.freedesktop.UDisks2.Partition': {
+      'Table': <objectpath '/org/freedesktop/UDisks2/block_devices/fixture'>,
+      'Type': <'0x0c'>, 'UUID': <'part-uuid'>, 'Offset': <uint64 4096>, 'IsContainer': <false>
+    },
+    'org.freedesktop.UDisks2.Filesystem': { 'MountPoints': <@aay []> }
+  }
+}
